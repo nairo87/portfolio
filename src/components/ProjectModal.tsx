@@ -66,7 +66,7 @@ export const ProjectModal: React.FC<{
     >
       <header className="project-dialog__header">
         <div>
-          <p className="project-dialog__eyebrow">Selected work / Project details</p>
+          <p className="project-dialog__eyebrow">Projet choisi / Ses details</p>
           <h2 id="project-dialog-title">{project.title}</h2>
         </div>
         <button ref={closeRef} type="button" className="project-dialog__close" aria-label="Close project details" onClick={onClose}>×</button>
@@ -90,7 +90,6 @@ export const ProjectModal: React.FC<{
             {project.description && <p className="project-dialog__description">{project.description}</p>}
             {(project.href || Boolean(project.links?.length)) && (
               <div className="project-dialog__links">
-                {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer">Visit project <span aria-hidden="true">↗</span></a>}
                 {project.links?.map((link) => {
                   const Icon = link.icon ? (SiIcons[link.icon as keyof typeof SiIcons] ?? FaIcons[link.icon as keyof typeof FaIcons]) : undefined;
                   return <a key={`${link.label}-${link.url}`} href={link.url} target="_blank" rel="noopener noreferrer">{Icon && <Icon aria-hidden="true" />} {link.label} <span aria-hidden="true">↗</span></a>;
@@ -98,12 +97,6 @@ export const ProjectModal: React.FC<{
               </div>
             )}
             {Boolean(project.tags?.length) && <div className="project-dialog__tags" aria-label="Technologies">{project.tags?.map((tag) => <span key={tag}>{tag}</span>)}</div>}
-            {readme && (
-              <details className="project-dialog__readme">
-                <summary>Read project README <span aria-hidden="true">＋</span></summary>
-                <div className="markdown-body"><Suspense fallback={<p>Loading README…</p>}><ReactMarkdown remarkPlugins={[remarkGfm]}>{readme}</ReactMarkdown></Suspense></div>
-              </details>
-            )}
           </div>
         ) : (
           <div id="project-panel-playground" role="tabpanel" aria-labelledby="project-tab-playground" className="project-dialog__playground">

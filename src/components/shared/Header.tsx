@@ -36,7 +36,7 @@ export const Header: React.FC<{ links?: NavLink[]; onTryCLI?: () => void }> = ({
           className="site-wordmark"
           onClick={() => setMenuOpen(false)}
         >
-          Satya Subudhi
+          Orian Vironneau
         </a>
 
         <button
@@ -77,16 +77,6 @@ export const Header: React.FC<{ links?: NavLink[]; onTryCLI?: () => void }> = ({
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="header-cli"
-            onClick={() => {
-              setMenuOpen(false);
-              onTryCLI?.();
-            }}
-          >
-            CLI résumé <span aria-hidden="true">↗</span>
-          </button>
         </nav>
       </div>
     </header>

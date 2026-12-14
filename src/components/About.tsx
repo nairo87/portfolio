@@ -18,30 +18,26 @@ export const About: React.FC = () => {
     <div className="story-hero">
       <div className="story-hero-copy">
         <p className="story-eyebrow">
-          INDEPENDENT SOFTWARE ENGINEER <span aria-hidden="true">·</span> BENGALURU
+          DEVELOPPEUR WEB JUNIOR <span aria-hidden="true">·</span> LIMOGES
         </p>
         <h1 id="story-hero-heading">
-          I take thoughtful
-          <br className="story-hero-line-break" /> products from idea
-          <br className="story-hero-line-break" /> to launch.
+          Je concois des projets
+          <br className="story-hero-line-break" /> de l'idée
+          <br className="story-hero-line-break" /> au deploiement.
         </h1>
-        <p className="story-hero-lede">
-          Full-stack engineer <span aria-hidden="true">·</span> Interface to
-          infrastructure
-        </p>
       </div>
 
       <aside className="story-hero-card" aria-label="Start a project conversation">
-        <p className="story-hero-card-kicker">WHAT ARE YOU MAKING?</p>
+        <p className="story-hero-card-kicker">Vous avez un projet ?</p>
         <p className="story-hero-card-copy">
-          A product that needs a thoughtful first version.
+          Application web, site vitrine, application mobile ? Je peux vous aider.
         </p>
         <a
           className="story-hero-card-action"
           href="#contact"
           onClick={(event) => scrollTo(event, "contact")}
         >
-          Tell me about it <ArrowUpRight size={17} aria-hidden="true" />
+          Contactez-moi <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </aside>
 
@@ -51,7 +47,7 @@ export const About: React.FC = () => {
         onClick={(event) => scrollTo(event, "projects")}
         aria-label={`Explore selected work by ${name}`}
       >
-        Explore selected work <ArrowDown size={17} aria-hidden="true" />
+        Découvrez mon travail <ArrowDown size={17} aria-hidden="true" />
       </a>
     </div>
   );

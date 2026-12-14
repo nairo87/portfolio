@@ -3,10 +3,10 @@
   color-scheme: light;
   --bg: #f3efe6;
   --surface: #faf8f1;
-  --text: #33352e;
+  --text: #1D4851;
   --muted: #73756a;
   --border: #d8d2c5;
-  --brand: #58684a;
+  --brand: #1d4851;
   --accent: #a7765a;
   --link: #58684a;
   --translucent-surface: #faf8f1;
@@ -104,7 +104,7 @@ button:focus-visible,
 
 .header-nav > a {
   padding: 8px 0;
-  color: #595b52;
+  color: #1D4851;
   font-size: .82rem;
   text-decoration: none;
   border: 0;
@@ -189,7 +189,7 @@ button:focus-visible,
 .story-section-heading h2,
 .story-contact-intro h2 {
   margin: 0;
-  color: #33352e;
+  color: #1D4851;
   font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: -.045em;
@@ -1340,7 +1340,7 @@ footer svg {
   background-image:
     linear-gradient(90deg, rgb(250 242 229 / 20%) 0%, rgb(250 242 229 / 7%) 54%, rgb(36 29 27 / 5%) 100%),
     linear-gradient(0deg, rgb(32 28 25 / 42%) 0%, rgb(32 28 25 / 8%) 26%, transparent 54%),
-    url("./assets/wabi-dusk-hills.webp");
+    url("./assets/background-header.jpg");
   background-position: center, center, center bottom;
   background-size: cover;
 }
@@ -1373,14 +1373,14 @@ footer svg {
 
 .story-hero-copy .story-eyebrow {
   margin-bottom: 22px;
-  color: #514038;
+  color: #1D4851;
   font-size: .67rem;
   letter-spacing: .16em;
 }
 
 .story-hero h1 {
   max-width: 850px;
-  color: #39251f;
+  color: #1D4851;
   font-size: clamp(3.7rem, 6.3vw, 6.4rem);
   line-height: .99;
   text-wrap: balance;
@@ -1388,7 +1388,7 @@ footer svg {
 
 .story-hero-lede {
   margin-top: 22px;
-  color: #49382f;
+  color: #1D4851;
   font-size: clamp(1rem, 1.35vw, 1.2rem);
   font-weight: 500;
   line-height: 1.45;
@@ -1411,7 +1411,7 @@ footer svg {
 
 .story-hero-card-kicker {
   margin: 0 0 16px;
-  color: #675346;
+  color: #AEC6CF;
   font-size: .64rem;
   font-weight: 700;
   letter-spacing: .18em;
@@ -1419,7 +1419,7 @@ footer svg {
 
 .story-hero-card-copy {
   margin: 0;
-  color: #35271f;
+  color: #1D4851;
   font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
   font-size: clamp(1.45rem, 2.1vw, 1.9rem);
   letter-spacing: -.025em;
@@ -1434,9 +1434,9 @@ footer svg {
   gap: 10px;
   margin-top: 23px;
   padding: 0 20px;
-  border: 1px solid #394631;
+  border: 1px solid #1D4851;
   border-radius: 999px;
-  background: #394631;
+  background: #1D4851;
   color: #fffaf0;
   font-size: .85rem;
   font-weight: 550;
@@ -2226,7 +2226,7 @@ footer svg {
   overflow: hidden;
   border: 1px solid #d2c7b5;
   border-radius: 4px 16px 6px 13px;
-  color: #33352e;
+  color: #1D4851;
   background: #f8f3e9;
   box-shadow: 0 28px 80px rgb(42 35 25 / 24%);
 }

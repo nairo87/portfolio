@@ -101,7 +101,7 @@ export const ProjectCard: React.FC<{
                 {project.short ?? project.description}
               </p>
               <button type="button" className="story-project-view" onClick={(e) => { e.stopPropagation(); onOpen?.(project); }}>
-                View project <span aria-hidden="true">→</span>
+                Voir le projet <span aria-hidden="true">→</span>
               </button>
               <div className="story-project-links mt-4 flex gap-3 flex-wrap text-[var(--muted)]">
               {project.href && (

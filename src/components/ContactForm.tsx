@@ -83,13 +83,13 @@ export const ContactForm: React.FC<{
   return (
     <form onSubmit={onSubmit} className="grid gap-3" aria-live="polite">
       <label htmlFor="name" className="text-sm text-[var(--text)]">
-        Name
+        Nom
       </label>
       <input
         id="name"
         name="name"
         title="Name"
-        placeholder="Your name"
+        placeholder="Votre nom"
         value={state.name}
         onChange={update}
         className="w-full px-3 py-2 rounded-md bg-[var(--surface)] border border-[var(--border)] text-[var(--text)]"
@@ -103,7 +103,7 @@ export const ContactForm: React.FC<{
         type="email"
         required
         title="Email"
-        placeholder="Your email"
+        placeholder="Votre email"
         value={state.email}
         onChange={update}
         className="w-full px-3 py-2 rounded-md bg-[var(--surface)] border border-[var(--border)] text-[var(--text)]"
@@ -115,7 +115,7 @@ export const ContactForm: React.FC<{
         id="message"
         name="message"
         title="Message"
-        placeholder="Your message"
+        placeholder="Votre message"
         value={state.message}
         onChange={update}
         rows={6}
@@ -129,17 +129,17 @@ export const ContactForm: React.FC<{
           disabled={loading}
           className="px-4 py-2 rounded-lg text-white bg-[var(--brand)] disabled:opacity-60"
         >
-          {loading ? "Sending..." : "Send message"}
+          {loading ? "Envoi en cours..." : "Envoyer le message"}
         </button>
 
         {success === true && (
           <div className="text-sm text-green-600">
-            Message sent — thank you!
+            Message envoyé — merci!
           </div>
         )}
         {success === false && (
           <div className="text-sm text-red-600">
-            Failed to send.
+            Échec de l'envoi.
             {errorMsg && (
               <>
                 {" "}
