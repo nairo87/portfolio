@@ -49,7 +49,7 @@ const PortfolioPage: React.FC = () => {
     (group) => !CORE_SKILL_GROUPS.includes(group.title ?? "Other"),
   );
   const contact = PORTFOLIO_INFO.personal.contact;
-  const email = contact?.email ?? "satyasubudhi089@gmail.com";
+  const email = contact?.email ?? "orian.vironneau@gmail.com";
 
   return (
     <ThemeProvider>
@@ -194,7 +194,7 @@ const PortfolioPage: React.FC = () => {
               </a>
             </div>
             <div className="story-contact-form">
-              <ContactForm sendTo={email} />
+              <ContactForm />
             </div>
           </section>
         </main>

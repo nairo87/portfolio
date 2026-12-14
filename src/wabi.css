@@ -1527,7 +1527,7 @@ footer svg {
     border-radius: 16px;
     background-image:
       linear-gradient(180deg, rgb(250 242 229 / 35%) 0%, rgb(250 242 229 / 19%) 42%, rgb(32 28 25 / 38%) 100%),
-      url("./assets/wabi-dusk-hills.webp");
+      url("./assets/background-header.jpg");
     background-position: center, 57% bottom;
   }
 

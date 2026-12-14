@@ -1,5 +1,34 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography"
+@plugin "@tailwindcss/typography";
+
+/* Mode sombre pilote par la classe .dark (remplace darkMode: "class" de tailwind.config.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens migres depuis tailwind.config.js.
+   "inline" : les valeurs var(--xxx) sont resolues au moment de l'usage,
+   donc elles suivent le theme clair/sombre. */
+@theme inline {
+  --color-nightSky: #0d1117;
+  --color-primary: #a695e7;
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
 
 /* --- Theme variables --- */
 :root {

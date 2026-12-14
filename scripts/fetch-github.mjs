@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 
-const username = process.env.GITHUB_USERNAME || "satya00089";
+const username = process.env.GITHUB_USERNAME || "nairo87";
 const query = `query { user(login: "${username}") { contributionsCollection { contributionCalendar(includePrivateContributions: true) { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }`;
 const payload = JSON.parse(execFileSync("gh", ["api", "graphql", "-f", `query=${query}`], { encoding: "utf8" }));
 if (payload.errors?.length) throw new Error(payload.errors.map((error) => error.message).join("; "));

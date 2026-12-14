@@ -2,9 +2,13 @@ import React, { useState } from "react";
 
 type ContactState = { name: string; email: string; message: string };
 
-export const ContactForm: React.FC<{
-  sendTo?: string; // recipient email address (optional; fallback to VITE_CONTACT_EMAIL)
-}> = ({ sendTo }) => {
+// Les messages sont envoyes via Web3Forms (https://web3forms.com) :
+// aucun serveur a heberger, le service transfere le message a ta boite mail.
+// La cle (access key) est liee a ton adresse mail ; elle est publique par conception.
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+
+export const ContactForm: React.FC = () => {
   const [state, setState] = useState<ContactState>({
     name: "",
     email: "",
@@ -14,9 +18,6 @@ export const ContactForm: React.FC<{
   const [success, setSuccess] = useState<boolean | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // pick recipient from prop or from Vite env (if available)
-  const DEFAULT_TO = sendTo ?? import.meta.env.VITE_CONTACT_EMAIL ?? "";
-
   function update(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -24,51 +25,45 @@ export const ContactForm: React.FC<{
     setState((s) => ({ ...s, [name]: value }));
   }
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setSuccess(null);
     setErrorMsg(null);
 
-    const endpoint = import.meta.env.VITE_MAIL_API_URL + "/send";
-
-    // require a recipient address somewhere (either env or passed prop)
-    if (!DEFAULT_TO) {
-      console.warn(
-        "ContactForm: no recipient configured. Set VITE_CONTACT_EMAIL or pass sendTo prop.",
-      );
-      setErrorMsg(
-        "Recipient address not configured. Contact admin to enable messaging.",
-      );
+    if (!ACCESS_KEY) {
+      setErrorMsg("Le formulaire n'est pas configuré (clé VITE_WEB3FORMS_KEY manquante).");
       setSuccess(false);
       setLoading(false);
       return;
     }
 
-    const payload = {
-      to: DEFAULT_TO,
-      subject: `Website contact from ${state.name || state.email}`,
-      body: `${state.message}\n\n---\nFrom: ${state.name || "Anonymous"} <${
-        state.email
-      }>`,
-      html: false,
-      from_name: state.name || undefined,
-      from_email: state.email || undefined,
-    };
+    // champ piege anti-spam : un humain ne le remplit jamais
+    const botcheck = new FormData(e.currentTarget).get("botcheck");
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `Message depuis ton portfolio — ${state.name || state.email}`,
+          from_name: "Portfolio",
+          name: state.name || "Anonyme",
+          email: state.email,
+          message: state.message,
+          botcheck,
+        }),
       });
 
-      if (!res.ok) {
-        const text = await res.text().catch(() => null);
-        throw new Error(text || `Server returned ${res.status}`);
+      const data = (await res.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || `Erreur ${res.status}`);
       }
 
-      // success
       setSuccess(true);
       setState({ name: "", email: "", message: "" });
     } catch (err) {
@@ -82,6 +77,13 @@ export const ContactForm: React.FC<{
 
   return (
     <form onSubmit={onSubmit} className="grid gap-3" aria-live="polite">
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        style={{ display: "none" }}
+      />
       <label htmlFor="name" className="text-sm text-[var(--text)]">
         Nom
       </label>
