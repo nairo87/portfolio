@@ -3,9 +3,8 @@ import { Menu, X } from "lucide-react";
 
 type NavLink = { href: string; label: string };
 
-export const Header: React.FC<{ links?: NavLink[]; onTryCLI?: () => void }> = ({
+export const Header: React.FC<{ links?: NavLink[] }> = ({
   links = [],
-  onTryCLI,
 }) => {
   const [active, setActive] = useState<string>(links[0]?.href ?? "#about");
   const [menuOpen, setMenuOpen] = useState(false);

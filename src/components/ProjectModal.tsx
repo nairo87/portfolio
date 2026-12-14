@@ -1,12 +1,9 @@
-import React, { Suspense, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as SiIcons from "react-icons/si";
 import * as FaIcons from "react-icons/fa";
-import remarkGfm from "remark-gfm";
 import type { Project } from "../types/portfolio";
 import "github-markdown-css/github-markdown-light.css";
-
-const ReactMarkdown = React.lazy(() => import("react-markdown"));
 
 export const ProjectModal: React.FC<{
   project: Project | null;
@@ -15,7 +12,6 @@ export const ProjectModal: React.FC<{
 }> = ({ project, open, onClose }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [readme, setReadme] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"details" | "playground">("details");
   const [iframeReady, setIframeReady] = useState(false);
   const iframeAllowed = Boolean(project?.href && /^(https?:\/\/)([^/]+\.)?(github\.io|vercel\.app|netlify\.app)(\/|$)/i.test(project.href));
@@ -38,7 +34,6 @@ export const ProjectModal: React.FC<{
   useEffect(() => {
     if (!open || !project) return;
     const controller = new AbortController();
-    setReadme(null);
     setActiveTab("details");
     setIframeReady(false);
     const github = project.links?.find((link) => link.label.toLowerCase() === "github");
@@ -48,8 +43,6 @@ export const ProjectModal: React.FC<{
       const repo = match[2].replace(/\.git$/, "");
       fetch(`https://raw.githubusercontent.com/${owner}/${repo}/main/README.md`, { signal: controller.signal })
         .then((response) => response.ok ? response.text() : null)
-        .then((content) => { if (!controller.signal.aborted) setReadme(content); })
-        .catch(() => { if (!controller.signal.aborted) setReadme(null); });
     }
     return () => controller.abort();
   }, [open, project]);

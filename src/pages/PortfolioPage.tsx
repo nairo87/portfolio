@@ -30,7 +30,6 @@ const getFeaturedGridLayout = (count: number) => {
 
 const PortfolioPage: React.FC = () => {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [showCLI, setShowCLI] = useState(false);
   useScrollDrift();
   const projects = PORTFOLIO_INFO.projects ?? [];
   const clientWork = PORTFOLIO_INFO.clientWork;
@@ -48,9 +47,6 @@ const PortfolioPage: React.FC = () => {
   );
   const otherSkills = (PORTFOLIO_INFO.skills ?? []).filter(
     (group) => !CORE_SKILL_GROUPS.includes(group.title ?? "Other"),
-  );
-  const currentRole = PORTFOLIO_INFO.experience?.find(
-    (role) => role.id === "unisys-senior-2025",
   );
   const contact = PORTFOLIO_INFO.personal.contact;
   const email = contact?.email ?? "satyasubudhi089@gmail.com";
