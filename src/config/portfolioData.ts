@@ -341,7 +341,7 @@ export const PORTFOLIO_INFO: Portfolio = {
       short: " Développement d'un outil permettant aux restaurateurs de créer et mettre en page leurs menus facilement.",
       description:
         "L'objectif était de préparer et planifier le développement de Menu Maker, une application web destinée aux restaurateurs pour concevoir, personnaliser et imprimer leurs menus en quelques clics.",
-      tags: ["JavaScript", "Node.js", "MongoDB", "Express"],
+      tags: ["PDF"],
       image:
         "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXpqYWFhbnBraWt3ZXhvajZsdjg5andyMGZzY2VibGg3bXE0MWxwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2PuPWxuLV1FGyh03Ja/giphy.gif",
       imageAlt: "Learn Algo visualizing an algorithm step by step",
