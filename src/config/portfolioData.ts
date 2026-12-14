@@ -9,7 +9,7 @@ export const PORTFOLIO_INFO: Portfolio = {
   },
   personal: {
     name: "Orian Vironneau",
-    title: "Senior Engineer — Full Stack",
+    title: "Dev Junior",
     headline: "React · Python · FastAPI · IaC · Cloud",
     // avatar can be a string, an object with { url, label }, or an array of those.
     avatar: [
@@ -28,28 +28,17 @@ export const PORTFOLIO_INFO: Portfolio = {
       email: "orian.vironneau@gmail.com",
       phone: "+33 7 68 51 48 91",
       location: "Limoges, France",
-      website: "https://satya00089.github.io/portfolio",
+      website: "https://github.com/nairo87/portfolio",
       socials: [
         {
           label: "LinkedIn",
-          url: "https://www.linkedin.com/in/satya-subudhi/",
+          url: "https://www.linkedin.com/in/orian-vironneau-bb0359195/",
           icon: "SiLinkedin",
         },
         {
           label: "GitHub",
-          url: "https://github.com/satya00089",
+          url: "https://github.com/nairo87",
           icon: "SiGithub",
-        },
-        {
-          label: "Hugging Face",
-          url: "https://huggingface.co/spaces/satya00089/",
-          icon: "SiHuggingface",
-        },
-        {
-          label: "Kaggle",
-          url: "https://www.kaggle.com/satya00089",
-          icon: "SiKaggle",
-          size: 32,
         },
       ],
     },
@@ -107,7 +96,7 @@ export const PORTFOLIO_INFO: Portfolio = {
           icon: "SiTailwindcss",
           category: "frontend",
           years: 2,
-          note: "Used in production since 2022",
+          note: "Used in production since 2020",
         },
       ],
     },
@@ -123,13 +112,30 @@ export const PORTFOLIO_INFO: Portfolio = {
           note: "Used in production since 2020",
         },
         {
+          name: "Symphony",
+          level: 85,
+          icon: "SiSymfony",
+          category: "backend",
+          years: 4,
+          note: "Used in production since 2020",
+        },
+        {
           name: "Node.js",
           level: 80,
           icon: "SiNodedotjs",
           category: "backend",
           years: 3,
-          note: "Used in production since 2021",
+          note: "Used in production since 2026",
         },
+        {
+          name: "Express.js",
+          level: 80,
+          icon: "SiExpressdotjs", 
+          category: "backend",
+          years: 3,
+          note: "Used in production since 2026",
+        },
+
       ],
     },
     {
@@ -220,73 +226,8 @@ export const PORTFOLIO_INFO: Portfolio = {
       ],
     },
   ],
-  experience: [
-    {
-      id: "unisys-senior-2025",
-      title: "Senior Engineer",
-      company: "Unisys",
-      location: "Bengaluru, India",
-      date: { start: "2025-06", present: true },
-      summary:
-        "Leading full-stack efforts around Python-based backends and React frontends for enterprise customers. Driving architecture, mentoring teammates and implementing IaC and cloud deployment practices.",
-      bullets: [
-        "Lead development of microservices using FastAPI and Python for enterprise-scale workloads.",
-        "Design and implement responsive React frontends and component libraries with TypeScript and Tailwind.",
-        "Drive IaC adoption using Terraform and Bicep; implement CI/CD pipelines and deployment automation.",
-        "Mentor engineers, conduct design reviews, and improve code quality and observability.",
-      ],
-      tech: [
-        "Python",
-        "FastAPI",
-        "React",
-        "TypeScript",
-        "Terraform",
-        "AWS",
-        "Azure",
-      ],
-    },
-    {
-      id: "unisys-se-2022",
-      title: "Software Engineer",
-      company: "Unisys",
-      location: "Bengaluru, India",
-      date: { start: "2022-01", end: "2025-05" },
-      summary:
-        "Worked on web and desktop applications, cloud deployment tooling, and multi-cloud automation for Unisys products.",
-      bullets: [
-        "Built desktop and web UI features using React, Electron.js, TypeScript and Node.js.",
-        "Implemented cloud deployment workflows for Azure (ARM) and AWS (CloudFormation).",
-        "Improved code quality and CI pipelines, addressing SonarQube findings and standardizing testing.",
-        "Delivered features around redeployment, resource deletions and automation across cloud providers.",
-      ],
-      tech: ["React", "Electron", "TypeScript", "Node.js", "Azure", "AWS"],
-    },
-    {
-      id: "unisys-rae-aircore",
-      title: "Software Engineer (RAE, AirCore projects)",
-      company: "Unisys",
-      location: "Bengaluru, India",
-      date: { start: "2018-03", end: "2021-12" },
-      summary:
-        "Worked on UI and backend components for airline/travel solutions and internal tooling.",
-      bullets: [
-        "Developed front-end UIs using Angular and React and integrated with Unisys Design System.",
-        "Built REST APIs using Java (Vert.x) and integrated with NoSQL stores (MongoDB, Couchbase).",
-        "Implemented role-based access with Keycloak and developed data visualization tools.",
-        "Contributed to NDC stabilization, import/export features and product maintenance.",
-      ],
-      tech: [
-        "Angular",
-        "React",
-        "Java (Vert.x)",
-        "MongoDB",
-        "Couchbase",
-        "Keycloak",
-      ],
-    },
-  ],
   projectDisplay: {
-    featuredCount: 3,
+    featuredCount: 6,
     heading: "Mes projets",
     intro: "Que j'ai réalisé tout au long de mon parcours",
   },
@@ -335,7 +276,7 @@ export const PORTFOLIO_INFO: Portfolio = {
       isUnderDevelopment: false,
     },
     {
-      id: "Nina Carducci",
+      id: "Nina-Carducci",
       title: "Nina Carducci",
       short: "Audit complet, débogage et optimisation de portfolio.",
       description:
@@ -354,6 +295,66 @@ export const PORTFOLIO_INFO: Portfolio = {
       ],
       isUnderDevelopment: false,
     },
+    {
+      id: "Kasa",
+      title: "Kasa",
+      short: " Création d'une application web interactive avec JavaScript ou React.",
+      description:
+        "L'objectif est de dynamiser un site web en gérant les interactions utilisateurs, les animations CSS avancées, le routage entre les pages et la récupération de données depuis une API ou un fichier JSON, afin de livrer une expérience fluide et moderne.",
+      tags: ["SCSS","JavaScript", "HTML"],
+      image:
+        "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXpqYWFhbnBraWt3ZXhvajZsdjg5andyMGZzY2VibGg3bXE0MWxwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2PuPWxuLV1FGyh03Ja/giphy.gif",
+      imageAlt: "Learn Algo visualizing an algorithm step by step",
+      artwork: `${import.meta.env.BASE_URL}artwork/kasa-watercolor.webp`,
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/nairo87/Projet_5_Kasa",
+          icon: "SiGithub",
+        },
+      ],
+      isUnderDevelopment: false,
+    }, 
+    {
+      id: "Mon-Vieux-Grimoire",
+      title: "Mon Vieux Grimoire",
+      short: " Développement du back-end d'une application web avec Node.js, Python ou PHP.",
+      description:
+        "L'objectif est de concevoir l'architecture serveur, modéliser la base de données (SQL ou NoSQL), implémenter les opérations CRUD (créer, lire, mettre à jour, supprimer) et sécuriser les échanges (authentification par token, chiffrement des mots de passe, protection contre les failles OWASP).",
+      tags: ["JavaScript", "Node.js", "MongoDB", "Express"],
+      image:
+        "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXpqYWFhbnBraWt3ZXhvajZsdjg5andyMGZzY2VibGg3bXE0MWxwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2PuPWxuLV1FGyh03Ja/giphy.gif",
+      imageAlt: "Learn Algo visualizing an algorithm step by step",
+      artwork: `${import.meta.env.BASE_URL}artwork/monvieuxgrimoire-watercolor.webp`,
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/nairo87/Projet_6_Mon_Vieux_Grimoire",
+          icon: "SiGithub",
+        },
+      ],
+      isUnderDevelopment: false,
+    },
+    {
+      id: "Qwenta",
+      title: "Qwenta",
+      short: " Développement d'un outil permettant aux restaurateurs de créer et mettre en page leurs menus facilement.",
+      description:
+        "L'objectif était de préparer et planifier le développement de Menu Maker, une application web destinée aux restaurateurs pour concevoir, personnaliser et imprimer leurs menus en quelques clics.",
+      tags: ["JavaScript", "Node.js", "MongoDB", "Express"],
+      image:
+        "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXpqYWFhbnBraWt3ZXhvajZsdjg5andyMGZzY2VibGg3bXE0MWxwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2PuPWxuLV1FGyh03Ja/giphy.gif",
+      imageAlt: "Learn Algo visualizing an algorithm step by step",
+      artwork: `${import.meta.env.BASE_URL}artwork/qwenta-watercolor.webp`,
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/nairo87/Projet_7_Qwenta",
+          icon: "SiGithub",
+        },
+      ],
+      isUnderDevelopment: false,
+    }  
   ],
   clientWork: {
     heading: "Ma page Github",
@@ -366,40 +367,6 @@ export const PORTFOLIO_INFO: Portfolio = {
         href: "https://github.com/nairo87",
       },
     ],
-  },
-  education: [
-    {
-      degree: "B.Tech in Computer Science Engineering",
-      school: "Biju Patnaik University of Technology",
-      date: "2013-2017",
-    },
-    {
-      degree: "Higher Secondary",
-      school: "Bellaguntha Science College",
-      date: "2011-2013",
-    },
-    {
-      degree: "High School",
-      school: "G.T High School Bellaguntha",
-      date: "2011",
-    },
-  ],
-  certifications: [
-    {
-      name: "Microsoft Certified: Azure Fundamentals (AZ-900)",
-      issuer: "Microsoft",
-      date: "2022",
-      url: "https://www.credly.com/badges/56ba404b-b2ec-49d7-b869-d41c8c88d7b5",
-    },
-    {
-      name: "Terraform Associate",
-      issuer: "HashiCorp",
-      date: "2023",
-    },
-  ],
-  extras: {
-    languages: [{ name: "English", level: "Native" }],
-    interests: ["astronomy", "music"],
   },
 };
 
